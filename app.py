@@ -58,7 +58,7 @@ else:
     st.stop()
 
 # Initialize conversational engine
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 # Maintain an interface-driven chat history across interactions
 if "messages" not in st.session_state:
