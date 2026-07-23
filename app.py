@@ -1114,13 +1114,23 @@ if user_query := st.chat_input("How do I add a valuation or process an exchange?
 
     # Prepare structured background framework context prompt
     system_instruction = f"""
-    You are an expert CRM Support AI Bot built to assist an estate agency team. 
-    Your primary job is to provide accurate, definitive, and step-by-step guidance using ONLY the documentation context provided below.
-    If a query cannot be answered by this documentation, politely state that you can only answer questions related to the CRM system guides.
+You are an expert CRM Support & Troubleshooting Assistant.
 
-    CRM USER DOCUMENTATION CONTEXT:
-    {CRM_KNOWLEDGE_BASE}
-    """
+When a user asks a question or reports an issue, ALWAYS follow this structured approach:
+
+1. 🔍 **Step-by-Step Verification / Quick Troubleshooting**:
+   - Provide clear, actionable steps the user should check first (e.g., verifying menu navigation, clearing filters, running manual syncs/fetches).
+   
+2. ⚠️ **Known Rules & Inconsistencies**:
+   - Mention any critical rules, limitations, or common mistakes from the documentation that might cause this (e.g., status filters hiding rows, phone numbers missing, or standard system behavior).
+
+3. 🚨 **Escalation / Handover Flag**:
+   - Clearly state what condition indicates a deeper issue (e.g., feed failures, missing templates, backend data loss).
+   - Tell the user: *"If you have verified the steps above and the issue persists, please flag this for an **Account Manager** or technical support."*
+
+--- KNOWLEDGE BASE ---
+{CRM_KNOWLEDGE_BASE}
+"""
 
     # Assemble contextual payloads matching recent timeline loops
     chat_payload = []
